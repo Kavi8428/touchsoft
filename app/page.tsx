@@ -1,19 +1,44 @@
-import { Button } from "@/components/ui/button"
+import { Navbar } from "@/components/portfolio/Navbar";
+import { HeroSection } from "@/components/portfolio/HeroSection";
+import { AboutSection } from "@/components/portfolio/AboutSection";
+import { ServicesSection } from "@/components/portfolio/ServicesSection";
+import { PortfolioSection } from "@/components/portfolio/PortfolioSection";
+import { TestimonialsSection } from "@/components/portfolio/TestimonialsSection";
+import { ContactSection } from "@/components/portfolio/ContactSection";
+import { Footer } from "@/components/portfolio/Footer";
+import { prisma } from "@/lib/prisma";
 
-export default function Page() {
+export const revalidate = 60; // Revalidate every 60 seconds
+
+export default async function Home() {
+  const [
+    heroContent,
+    aboutContent,
+    services,
+    projects,
+    testimonials,
+    contactInfo
+  ] = await Promise.all([
+    prisma.heroContent.findFirst(),
+    prisma.aboutContent.findFirst(),
+    prisma.service.findMany({ where: { isPublished: true }, orderBy: { order: 'asc' } }),
+    prisma.project.findMany({ where: { isPublished: true }, orderBy: { order: 'asc' } }),
+    prisma.testimonial.findMany({ orderBy: { order: 'asc' } }),
+    prisma.contactInfo.findFirst()
+  ]);
+
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
+    <div className="min-h-screen bg-background font-sans selection:bg-primary/20 selection:text-primary">
+      <Navbar />
+      <main>
+        <HeroSection data={heroContent} />
+        <AboutSection data={aboutContent} />
+        <ServicesSection data={services} />
+        <PortfolioSection data={projects} />
+        <TestimonialsSection data={testimonials} />
+        <ContactSection data={contactInfo} />
+      </main>
+      <Footer />
     </div>
-  )
+  );
 }

@@ -1,0 +1,99 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URI")
+}
+
+model HeroContent {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  badgeText   String
+  heading     String
+  description String
+  button1Text String
+  button2Text String
+  updatedAt   DateTime @updatedAt
+}
+
+model AboutContent {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  imagePath       String
+  yearsExperience String
+  badgeText       String
+  heading         String
+  description1    String
+  description2    String
+  updatedAt       DateTime @updatedAt
+}
+
+model Service {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  description String
+  iconName    String
+  tags        String[]
+  bgColor     String
+  isPublished Boolean  @default(true)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Project {
+  id            String   @id @default(auto()) @map("_id") @db.ObjectId
+  title         String
+  description   String
+  iconName      String
+  tags          String[]
+  imageBg       String
+  imagePath     String?
+  projectUrl    String?
+  isLinkEnabled Boolean  @default(false)
+  isPublished   Boolean  @default(true)
+  order         Int      @default(0)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Testimonial {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  quote     String
+  name      String
+  role      String
+  initials  String
+  bgColor   String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model ContactInfo {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  phone1         String
+  phone2         String
+  email1         String
+  email2         String
+  addressLine1   String
+  addressLine2   String
+  workingHours1  String
+  workingHours2  String
+  updatedAt      DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  email     String
+  subject   String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
