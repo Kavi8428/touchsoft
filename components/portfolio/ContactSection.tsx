@@ -1,7 +1,7 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Phone, Mail, MapPin, Clock, Loader2 } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Phone, Mail, MapPin, Clock, Loader2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { submitContactForm } from "@/app/action/contact";
@@ -26,6 +26,11 @@ export function ContactSection({ data }: { data?: any }) {
     setLoading(false);
     setSuccess(true);
     e.currentTarget.reset();
+
+    // Reset success state after 5 seconds
+    setTimeout(() => {
+      setSuccess(false);
+    }, 5000);
   }
   return (
     <section id="contact" className="py-24 bg-background">
@@ -125,9 +130,31 @@ export function ContactSection({ data }: { data?: any }) {
                 </div>
               )}
               
-              <Button size="lg" className="w-full rounded-xl text-base py-6 mt-2" disabled={loading}>
-                {loading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending...</> : "Send Message"}
-              </Button>
+              <div className="relative mt-2">
+                <Button size="lg" className="w-full rounded-xl text-base py-6" disabled={loading}>
+                  {loading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Sending...</> : "Send Message"}
+                </Button>
+                
+                <AnimatePresence>
+                  {success && (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.5, x: 0, y: 0, rotate: 0 }}
+                      animate={{ 
+                        opacity: [0, 1, 1, 0], 
+                        scale: [0.5, 1.5, 1.5, 1],
+                        x: [0, 100, 300, "100vw"],
+                        y: [0, -100, -300, "-100vh"],
+                        rotate: [0, -10, -20, -30]
+                      }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 3, ease: "easeInOut" }}
+                      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 pointer-events-none"
+                    >
+                      <Send className="w-10 h-10 text-primary drop-shadow-2xl fill-primary" />
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
             </form>
           </motion.div>
 

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Trophy, Sparkles, Users } from "lucide-react";
+import Link from "next/link";
 
 export function HeroSection({ data }: { data: any }) {
   const containerVariants = {
@@ -81,11 +82,11 @@ export function HeroSection({ data }: { data: any }) {
             </motion.p>
 
             <motion.div variants={itemVariants} className="flex flex-wrap items-center gap-4">
-              <Button size="lg" className="rounded-full text-base px-8 py-6 shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all hover:-translate-y-1">
-                {data?.button1Text || "View Our Work"}
+              <Button asChild size="lg" className="rounded-full text-base px-8 py-6 shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all hover:-translate-y-1">
+                <Link href="#portfolio">{data?.button1Text || "View Our Work"}</Link>
               </Button>
-              <Button variant="outline" size="lg" className="rounded-full text-base px-8 py-6 border-2 hover:bg-secondary transition-all hover:-translate-y-1 bg-background/50 backdrop-blur-sm">
-                {data?.button2Text || "Start a Project"}
+              <Button asChild variant="outline" size="lg" className="rounded-full text-base px-8 py-6 border-2 hover:bg-secondary transition-all hover:-translate-y-1 bg-background/50 backdrop-blur-sm">
+                <Link href="#contact">{data?.button2Text || "Start a Project"}</Link>
               </Button>
             </motion.div>
           </motion.div>

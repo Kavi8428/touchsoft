@@ -15,6 +15,7 @@ export function ProjectsManager({ initialData }: { initialData: any[] }) {
     iconName: "Image",
     tags: "",
     imageBg: "bg-blue-200 dark:bg-blue-900/40",
+    imagePath: "",
     projectUrl: "",
     isLinkEnabled: false,
     order: 1,
@@ -31,12 +32,42 @@ export function ProjectsManager({ initialData }: { initialData: any[] }) {
       iconName: project.iconName || "",
       tags: project.tags.join(", "),
       imageBg: project.imageBg || "",
+      imagePath: project.imagePath || "",
       projectUrl: project.projectUrl || "",
       isLinkEnabled: project.isLinkEnabled || false,
       order: project.order,
       isPublished: project.isPublished,
     });
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  const [uploading, setUploading] = useState(false);
+
+  async function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploading(true);
+    const form = new FormData();
+    form.append("file", file);
+
+    try {
+      const res = await fetch("/api/upload", {
+        method: "POST",
+        body: form,
+      });
+      const data = await res.json();
+      if (data.url) {
+        setFormData({ ...formData, imagePath: data.url });
+      } else {
+        alert(data.error || "Failed to upload file");
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Error uploading file");
+    } finally {
+      setUploading(false);
+    }
   }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -181,6 +212,32 @@ export function ProjectsManager({ initialData }: { initialData: any[] }) {
               />
             </div>
 
+            <div>
+              <label className="block text-sm font-medium mb-1">Image Snapshot</label>
+              <div className="flex items-center gap-4">
+                <input 
+                  type="file"
+                  accept="image/*"
+                  onChange={handleFileUpload}
+                  disabled={uploading}
+                  className="text-sm file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-primary-foreground hover:file:bg-primary/90"
+                />
+                {uploading && <Loader2 className="h-4 w-4 animate-spin text-primary" />}
+              </div>
+              <input 
+                value={formData.imagePath}
+                onChange={e => setFormData({...formData, imagePath: e.target.value})}
+                className="w-full px-3 py-2 mt-2 rounded-md border bg-background text-sm focus:ring-2 focus:ring-primary outline-none"
+                placeholder="Or enter URL manually (/image/portfolio/...)"
+              />
+              {formData.imagePath && (
+                <div className="mt-2 w-32 h-24 relative rounded overflow-hidden border border-border">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={formData.imagePath} alt="Preview" className="object-cover w-full h-full" />
+                </div>
+              )}
+            </div>
+
             <div className="flex gap-3 pt-2">
               <Button type="submit" disabled={loading} className="flex-1">
                 {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : (editingId ? "Update" : "Create")}
@@ -201,6 +258,12 @@ export function ProjectsManager({ initialData }: { initialData: any[] }) {
           <div key={project.id} className="bg-white dark:bg-gray-900 p-6 rounded-2xl border border-border shadow-sm flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
             <div>
               <div className="flex items-center gap-3 mb-1">
+                {project.imagePath && (
+                  <div className="w-10 h-10 shrink-0 rounded overflow-hidden border border-border">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={project.imagePath} alt={project.title} className="object-cover w-full h-full" />
+                  </div>
+                )}
                 <h3 className="text-lg font-bold">{project.title}</h3>
                 {!project.isPublished && (
                   <span className="px-2 py-0.5 rounded text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-500">Draft</span>

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import * as LucideIcons from "lucide-react";
+import Image from "next/image";
 
 export function PortfolioSection({ data }: { data?: any[] }) {
   const projects = [
@@ -108,7 +109,7 @@ export function PortfolioSection({ data }: { data?: any[] }) {
             return (
             <MotionComponent
               key={project.title}
-              href={project.isLinkEnabled && project.projectUrl ? project.projectUrl : undefined}
+              href={project.isLinkEnabled && project.projectUrl ? (project.projectUrl.startsWith('http') ? project.projectUrl : `https://${project.projectUrl}`) : undefined}
               target={project.isLinkEnabled && project.projectUrl ? "_blank" : undefined}
               rel={project.isLinkEnabled && project.projectUrl ? "noopener noreferrer" : undefined}
               initial={{ opacity: 0, y: 30 }}
@@ -122,10 +123,17 @@ export function PortfolioSection({ data }: { data?: any[] }) {
               <div className={`w-full aspect-[4/3] flex items-center justify-center relative overflow-hidden ${project.imageBg}`}>
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-300 z-10" />
                 <motion.div
-                  whileHover={{ scale: 1.1 }}
+                  whileHover={{ scale: 1.05 }}
                   transition={{ duration: 0.3 }}
+                  className="w-full h-full flex items-center justify-center"
                 >
-                  {project.icon ? project.icon : <IconComponent className={`w-16 h-16 ${iconColorClass}`} />}
+                  {project.imagePath ? (
+                    <Image src={project.imagePath} alt={project.title} fill className="object-cover" />
+                  ) : project.icon ? (
+                    project.icon
+                  ) : (
+                    <IconComponent className={`w-16 h-16 ${iconColorClass}`} />
+                  )}
                 </motion.div>
               </div>
 
