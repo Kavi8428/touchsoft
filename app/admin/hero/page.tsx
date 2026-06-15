@@ -1,5 +1,7 @@
-import { prisma } from "@/lib/prisma";
+﻿import { prisma } from "@/lib/prisma";
 import { HeroForm } from "./HeroForm";
+
+export const dynamic = 'force-dynamic';
 
 export default async function HeroAdminPage() {
   const data = await prisma.heroContent.findFirst();
@@ -11,3 +13,4 @@ export default async function HeroAdminPage() {
     </div>
   );
 }
+

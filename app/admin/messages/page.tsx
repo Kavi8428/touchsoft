@@ -1,5 +1,7 @@
-import { prisma } from "@/lib/prisma";
+﻿import { prisma } from "@/lib/prisma";
 import { MessagesManager } from "./MessagesManager";
+
+export const dynamic = 'force-dynamic';
 
 export default async function MessagesAdminPage() {
   const messages = await prisma.contactMessage.findMany({
@@ -13,3 +15,4 @@ export default async function MessagesAdminPage() {
     </div>
   );
 }
+

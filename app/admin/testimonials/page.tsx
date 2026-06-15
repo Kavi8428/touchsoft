@@ -1,5 +1,7 @@
-import { prisma } from "@/lib/prisma";
+﻿import { prisma } from "@/lib/prisma";
 import { TestimonialsManager } from "./TestimonialsManager";
+
+export const dynamic = 'force-dynamic';
 
 export default async function TestimonialsAdminPage() {
   const testimonials = await prisma.testimonial.findMany({
@@ -13,3 +15,4 @@ export default async function TestimonialsAdminPage() {
     </div>
   );
 }
+

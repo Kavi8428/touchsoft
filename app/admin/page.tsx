@@ -1,6 +1,8 @@
-import { prisma } from "@/lib/prisma";
+﻿import { prisma } from "@/lib/prisma";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Briefcase, Users, MessageSquare, LayoutDashboard } from "lucide-react";
+
+export const dynamic = 'force-dynamic';
 
 export default async function AdminDashboard() {
   const [
@@ -46,3 +48,4 @@ export default async function AdminDashboard() {
     </div>
   );
 }
+

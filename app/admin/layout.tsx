@@ -1,9 +1,11 @@
-import { getSession, logout } from "@/lib/auth";
+﻿import { getSession, logout } from "@/lib/auth";
 import Link from "next/link";
 import { LayoutDashboard, Image as ImageIcon, FileText, Briefcase, Users, Phone, MessageSquare, LogOut } from "lucide-react";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { logoutAction } from "@/app/action/auth";
+
+export const dynamic = 'force-dynamic';
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const session = await getSession();
@@ -75,3 +77,4 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     </div>
   );
 }
+

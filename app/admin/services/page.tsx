@@ -1,5 +1,7 @@
-import { prisma } from "@/lib/prisma";
+﻿import { prisma } from "@/lib/prisma";
 import { ServicesManager } from "./ServicesManager";
+
+export const dynamic = 'force-dynamic';
 
 export default async function ServicesAdminPage() {
   const services = await prisma.service.findMany({
@@ -13,3 +15,4 @@ export default async function ServicesAdminPage() {
     </div>
   );
 }
+

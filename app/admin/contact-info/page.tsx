@@ -1,5 +1,7 @@
-import { prisma } from "@/lib/prisma";
+﻿import { prisma } from "@/lib/prisma";
 import { ContactInfoForm } from "./ContactInfoForm";
+
+export const dynamic = 'force-dynamic';
 
 export default async function ContactInfoAdminPage() {
   const data = await prisma.contactInfo.findFirst();
@@ -11,3 +13,4 @@ export default async function ContactInfoAdminPage() {
     </div>
   );
 }
+

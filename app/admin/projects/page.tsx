@@ -1,5 +1,7 @@
-import { prisma } from "@/lib/prisma";
+﻿import { prisma } from "@/lib/prisma";
 import { ProjectsManager } from "./ProjectsManager";
+
+export const dynamic = 'force-dynamic';
 
 export default async function ProjectsAdminPage() {
   const projects = await prisma.project.findMany({
@@ -13,3 +15,4 @@ export default async function ProjectsAdminPage() {
     </div>
   );
 }
+
