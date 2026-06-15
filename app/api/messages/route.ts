@@ -3,8 +3,6 @@ import { prisma } from "@/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
-export const dynamic = 'force-dynamic';
-
 export async function GET() {
   try {
     const messages = await prisma.contactMessage.findMany({
@@ -15,4 +13,5 @@ export async function GET() {
     return NextResponse.json({ error: "Failed to fetch messages" }, { status: 500 });
   }
 }
+
 
