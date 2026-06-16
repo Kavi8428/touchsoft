@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
-import { writeFile, mkdir } from "fs/promises";
-import { join } from "path";
 import { getSession } from "@/lib/auth";
+import { put } from "@vercel/blob";
 
 export async function POST(request: Request) {
   try {
@@ -17,29 +16,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
     }
 
-    const bytes = await file.arrayBuffer();
-    const buffer = Buffer.from(bytes);
-
-    // Sanitize the file name to prevent directory traversal or weird characters
+    // Sanitize the file name
     const sanitizedName = file.name.replace(/[^a-zA-Z0-9.\-_]/g, "");
     const uniqueFileName = `${Date.now()}-${sanitizedName}`;
     
-    const uploadDir = join(process.cwd(), "public", "image", "portfolio");
-    
-    // Ensure directory exists
-    try {
-      await mkdir(uploadDir, { recursive: true });
-    } catch (e) {
-      // Ignore if directory already exists
-    }
+    // Upload to Vercel Blob
+    const blob = await put(`portfolio/${uniqueFileName}`, file, {
+      access: 'public',
+    });
 
-    const filePath = join(uploadDir, uniqueFileName);
-    await writeFile(filePath, buffer);
-
-    // The public URL path (since the 'public' directory is served at the root)
-    const publicUrl = `/image/portfolio/${uniqueFileName}`;
-
-    return NextResponse.json({ success: true, url: publicUrl });
+    return NextResponse.json({ success: true, url: blob.url });
   } catch (error) {
     console.error("Upload error:", error);
     return NextResponse.json({ error: "Failed to upload file" }, { status: 500 });
